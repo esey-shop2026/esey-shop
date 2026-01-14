@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - esey shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="components/product-details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="img/logo.jpg" alt="esey shop">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="index.html#products" class="nav-link">المنتجات</a>
+                    <a href="index.html#contact" class="nav-link">تواصل معنا</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="login.html" class="btn btn-secondary">
+                        <i class="fas fa-user"></i> تسجيل الدخول
+                    </a>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <div class="product-details-grid">
+                <!-- Image Gallery with Zoom -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="/placeholder.svg" alt="" id="mainImage" class="main-image">
+                        <div class="zoom-lens" id="zoomLens"></div>
+                        <div class="zoom-result" id="zoomResult"></div>
+                    </div>
+                    <div class="thumbnail-grid" id="thumbnailGrid"></div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-category" id="productCategory"></div>
+                    <h1 class="product-title" id="productTitle"></h1>
+                    <div class="product-rating">
+                        <div class="stars" id="productStars"></div>
+                        <span class="rating-count" id="ratingCount"></span>
+                    </div>
+                    <div class="product-price-section">
+                        <span class="product-price" id="productPrice"></span>
+                        <span class="product-profit" id="productProfit"></span>
+                    </div>
+                    <p class="product-description" id="productDescription"></p>
+                    
+                    <div class="product-actions-section">
+                        <button class="btn btn-primary btn-large" id="addToCartBtn">
+                            <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="contactWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> استفسار
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <div class="reviews-header">
+                    <h2>تقييمات المنتج</h2>
+                    <button class="btn btn-primary" onclick="showAddReviewForm()">
+                        <i class="fas fa-plus"></i> إضافة تقييم
+                    </button>
+                </div>
+                <div class="reviews-list" id="reviewsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>المجموع الفرعي:</span>
+                <span id="subtotal">0.00 د.أ</span>
+            </div>
+            <div class="summary-row">
+                <span>التوصيل:</span>
+                <span id="deliveryFee">0.00 د.أ</span>
+            </div>
+            <div class="summary-row total">
+                <span>الإجمالي:</span>
+                <span id="total">0.00 د.أ</span>
+            </div>
+            <button class="btn btn-primary btn-block">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="components/product-details.js"></script>
+</body>
+</html>

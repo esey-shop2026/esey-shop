@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>esey shop - متجر المنتجات اليومية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="img/logo.jpg" alt="esey shop">
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">الرئيسية</a>
+                    <a href="#products" class="nav-link">المنتجات</a>
+                    <a href="#user-products" class="nav-link">منتجات الأعضاء</a>
+                    <a href="#contact" class="nav-link">تواصل معنا</a>
+                </nav>
+                <div class="header-actions">
+                    <!-- Removed login button -->
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="menu-toggle" onclick="toggleMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    منتجات يومية بأسعار مميزة
+                    <span class="gradient-text">توصيل سريع لباب بيتك</span>
+                </h1>
+                <p class="hero-subtitle">اكتشف منتجات عالية الجودة لاحتياجاتك اليومية</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+                    <!-- Updated link to product publishing page -->
+                    <a href="add-product.html" class="btn btn-secondary">انشر منتجك مجاناً</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">تصفح حسب الفئة</h2>
+            <div class="categories-grid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            <div class="products-filter">
+                <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+                <!-- Filter buttons will be loaded dynamically -->
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- User Products Section -->
+    <section class="user-products-section" id="user-products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">منتجات الأعضاء</h2>
+                <!-- Updated link to product publishing page -->
+                <a href="add-product.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> انشر منتجك مجاناً
+                </a>
+            </div>
+            <div class="info-banner">
+                <i class="fas fa-info-circle"></i>
+                <p>هذه المنتجات معروضة من قبل الأعضاء - للتواصل والشراء تواصل مباشرة مع البائع</p>
+            </div>
+            <div class="products-grid" id="userProductsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>واتساب</h3>
+                    <a href="https://wa.me/962799691748" target="_blank">0799691748</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-facebook"></i>
+                    <h3>فيسبوك</h3>
+                    <a href="#" target="_blank">esey shop</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>انستغرام</h3>
+                    <a href="#" target="_blank">@eseyshop</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <a href="mailto:moatsmabdeen118@gmail.com">moatsmabdeen118@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="/images/chatgpt-20image-2010-20-d9-8a-d9-86-d8-a7-d9-8a-d8-b1-202026-d8-8c-2008-22-19-20-d9-85.png" alt="esey shop">
+                    <p>متجرك الأفضل للمنتجات اليومية</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#contact">تواصل معنا</a>
+                </div>
+                <div class="footer-social">
+                    <h4>تابعنا</h4>
+                    <div class="social-icons">
+                        <a href="https://wa.me/962799691748" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 esey shop. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>المجموع الفرعي:</span>
+                <span id="subtotal">0.00 د.أ</span>
+            </div>
+            <div class="summary-row">
+                <span>التوصيل:</span>
+                <span id="deliveryFee">0.00 د.أ</span>
+            </div>
+            <div class="summary-row total">
+                <span>الإجمالي:</span>
+                <span id="total">0.00 د.أ</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="showCheckoutForm()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

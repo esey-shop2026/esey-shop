@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - esey shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <img src="img/logo.jpg" alt="esey shop" class="login-logo">
+            <h2>لوحة التحكم</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" name="email" required placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="/images/chatgpt-20image-2010-20-d9-8a-d9-86-d8-a7-d9-8a-d8-b1-202026-d8-8c-2008-22-19-20-d9-85.png" alt="esey shop">
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> لوحة المعلومات
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('products')">
+                    <i class="fas fa-box"></i> إدارة المنتجات
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('user-products')">
+                    <i class="fas fa-users"></i> منتجات الأعضاء
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('orders')">
+                    <i class="fas fa-shopping-cart"></i> الطلبات
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i> الإعدادات
+                </a>
+            </nav>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section">
+                <h1 class="admin-title">لوحة المعلومات</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">إجمالي المنتجات</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalUserProducts">0</div>
+                            <div class="stat-label">منتجات الأعضاء</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">إجمالي الطلبات</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalRevenue">0 د.أ</div>
+                            <div class="stat-label">إجمالي المبيعات</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h1 class="admin-title">إدارة المنتجات</h1>
+                    <button class="btn btn-primary" onclick="showAddProductForm()">
+                        <i class="fas fa-plus"></i> إضافة منتج
+                    </button>
+                </div>
+                <div class="products-table" id="productsTable"></div>
+            </section>
+
+            <!-- User Products Section -->
+            <section id="user-products" class="admin-section" style="display: none;">
+                <h1 class="admin-title">منتجات الأعضاء</h1>
+                <div class="products-table" id="userProductsTable"></div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="admin-section" style="display: none;">
+                <h1 class="admin-title">الطلبات</h1>
+                <div class="orders-list" id="ordersList">
+                    <p style="text-align: center; color: var(--text-light); padding: 2rem;">لا توجد طلبات حالياً</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="admin-section" style="display: none;">
+                <h1 class="admin-title">إعدادات الموقع</h1>
+                <form onsubmit="saveSettings(event)" class="settings-form">
+                    <div class="form-group">
+                        <label>رقم الواتساب</label>
+                        <input type="tel" name="whatsapp" value="0799691748" placeholder="07xxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" name="email" value="moatsmabdeen118@gmail.com" placeholder="admin@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط فيسبوك</label>
+                        <input type="url" name="facebook" placeholder="https://facebook.com/eseyshop">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط انستغرام</label>
+                        <input type="url" name="instagram" placeholder="https://instagram.com/eseyshop">
+                    </div>
+                    <div class="form-group">
+                        <label>تكلفة التوصيل داخل عمان (د.أ)</label>
+                        <input type="number" name="deliveryInside" value="3.00" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>تكلفة التوصيل خارج عمان (د.أ)</label>
+                        <input type="number" name="deliveryOutside" value="4.00" step="0.01" min="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAdminModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="adminModalBody"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

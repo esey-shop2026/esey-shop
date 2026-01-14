@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - esey shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <img src="img/logo.jpg" alt="esey shop" class="login-logo">
+            <h2>لوحة التحكم - Admin</h2>
+            <form onsubmit="loginAdmin(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" name="email" required placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+            </form>
+            <p class="auth-link"><a href="index.html">العودة للمتجر</a></p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <img src="img/logo.jpg" alt="esey shop">
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> لوحة المعلومات
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('products')">
+                    <i class="fas fa-box"></i> منتجات المتجر
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('pending-products')">
+                    <i class="fas fa-clock"></i> منتجات معلقة
+                </a>
+                <a href="#" class="sidebar-link" onclick="showSection('phone-users')">
+                    <i class="fas fa-mobile-alt"></i> مستخدمو الهاتف
+                </a>
+            </nav>
+            <button class="logout-btn" onclick="logoutAdmin()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section">
+                <h1 class="admin-title">لوحة المعلومات</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-box"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">منتجات المتجر</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalUserProducts">0</div>
+                            <div class="stat-label">منتجات موافق عليها</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalUsers">0</div>
+                            <div class="stat-label">مستخدمو الهاتف</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">منتجات معلقة</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h1 class="admin-title">منتجات المتجر</h1>
+                </div>
+                <div class="products-table" id="productsTable"></div>
+            </section>
+
+            <!-- Pending Products Section -->
+            <section id="pending-products" class="admin-section" style="display: none;">
+                <h1 class="admin-title">المنتجات المعلقة (تحتاج موافقة)</h1>
+                <div class="info-banner" style="margin-bottom: 2rem; background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>هذه المنتجات تم نشرها من قبل المستخدمين وتحتاج موافقتك لتظهر في الموقع. يمكنك رؤية رقم الهاتف و IP لكل منتج.</p>
+                </div>
+                <div class="products-table" id="pendingProductsTable"></div>
+            </section>
+
+            <!-- Phone Users Section -->
+            <section id="phone-users" class="admin-section" style="display: none;">
+                <h1 class="admin-title">مستخدمو الهاتف</h1>
+                <div class="info-banner" style="margin-bottom: 2rem;">
+                    <i class="fas fa-info-circle"></i>
+                    <p>يمكنك مراقبة جميع المستخدمين الذين نشروا منتجات، مع تتبع IP و عدد الأجهزة. الحد الأقصى 5 أجهزة لكل رقم.</p>
+                </div>
+                <div class="products-table" id="phoneUsersTable"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAdminModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="adminModalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="dashboard-admin.js"></script>
+</body>
+</html>
